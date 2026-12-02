@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可以xx妹子的模拟游戏_恋爱养成模拟游戏_互动剧情角色攻略</title>
+<meta name="description" content="可以xx妹子的模拟游戏收录恋爱养成、互动剧情与角色攻略等玩法条目，涵盖好感度机制、剧情分支选择与结局解锁要点，适合想系统了解角色互动模拟玩法的玩家参考。">
+<meta name="keywords" content="恋爱养成游戏,互动剧情游戏,好感度攻略,角色模拟玩法,剧情分支结局">
+<style>
+:root{
+  --ink:#1c1520;
+  --ink-2:#4a3d52;
+  --ink-3:#7a6a84;
+  --bg:#faf7fb;
+  --panel:#ffffff;
+  --line:#e8dfec;
+  --brand:#a1256e;
+  --brand-2:#d8468f;
+  --brand-soft:#fbeaf3;
+  --accent:#3b2a8f;
+  --accent-soft:#eeecfb;
+  --gold:#b07d1f;
+  --gold-soft:#fdf4e0;
+  --radius:14px;
+  --radius-s:9px;
+  --shadow:0 2px 10px rgba(70,30,80,.06);
+  --shadow-l:0 10px 30px rgba(70,30,80,.10);
+  --stick-h:104px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  line-height:1.75;font-size:15.5px;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0 0 .85em}
+ul,ol{margin:0 0 .9em;padding-left:1.25em}
+li{margin-bottom:.35em}
+[id]{scroll-margin-top:calc(var(--stick-h) + 14px)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ 吸顶区 ============ */
+.stick{position:sticky;top:0;z-index:60}
+.notice{
+  background:linear-gradient(90deg,#2a1430,#4a1f4e 55%,#6b2560);
+  color:#f7e9f3;font-size:13px;
+}
+.notice .wrap{display:flex;align-items:center;gap:12px;min-height:36px;padding-top:4px;padding-bottom:4px}
+.notice .dot{width:7px;height:7px;border-radius:50%;background:#ff9ed2;flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,158,210,.2)}
+.notice b{color:#ffd7ec;font-weight:600}
+.notice .nt-list{display:flex;gap:22px;flex-wrap:wrap;overflow:hidden}
+.notice .nt-list span{white-space:nowrap;opacity:.92}
+@media(max-width:740px){.notice .nt-list span:nth-child(n+3){display:none}}
+
+header.site{
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+}
+.hd{display:flex;align-items:center;gap:20px;min-height:66px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand .mark{width:38px;height:38px;flex:0 0 auto}
+.brand .txt{display:flex;flex-direction:column;line-height:1.15}
+.brand .txt b{font-size:17px;letter-spacing:.4px;color:var(--ink)}
+.brand .txt small{font-size:10.5px;color:var(--ink-3);letter-spacing:1.6px;text-transform:uppercase}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a{
+  font-size:14px;color:var(--ink-2);padding:6px 11px;border-radius:20px;
+  transition:.18s;white-space:nowrap;
+}
+nav.main a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.search{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.search input{
+  width:170px;padding:7px 12px;border:1px solid var(--line);border-radius:20px;
+  font-family:var(--font);font-size:13.5px;background:#fdfbff;color:var(--ink);outline:none;
+}
+.search input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(216,70,143,.14)}
+.search button{
+  padding:7px 14px;border:0;border-radius:20px;background:var(--brand);color:#fff;
+  font-family:var(--font);font-size:13.5px;cursor:pointer;
+}
+.search button:hover{background:var(--brand-2)}
+.search button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1024px){
+  .hd{flex-wrap:wrap;gap:10px;padding:10px 0}
+  nav.main{order:3;width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .search{margin-left:auto}
+}
+@media(max-width:740px){
+  .search input{width:120px}
+  .brand .txt small{display:none}
+}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,#ffe3f2 0%,rgba(255,227,242,0) 62%),
+    radial-gradient(700px 380px at 4% 110%,#e6e1ff 0%,rgba(230,225,255,0) 60%),
+    linear-gradient(175deg,#fff9fd 0%,#f7f2ff 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:52px 0 56px}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:1.4px;
+  color:var(--brand);background:#fff;border:1px solid #f2d6e6;border-radius:20px;
+  padding:5px 14px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.hero .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--brand-2);display:inline-block}
+.hero h1{
+  font-size:clamp(30px,3.6vw,46px);letter-spacing:-.5px;color:#241226;margin-bottom:16px;
+}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,#ffc9e3 62%);padding:0 3px}
+.hero .lead{font-size:15.5px;color:var(--ink-2);max-width:520px;margin-bottom:22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:24px;
+  font-size:14.5px;font-weight:600;transition:.18s;border:1px solid transparent;
+}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(161,37,110,.26)}
+.btn.primary:hover{background:var(--brand-2);text-decoration:none;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--brand);border-color:#f0d3e3}
+.btn.ghost:hover{background:var(--brand-soft);text-decoration:none}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:22px;color:var(--brand);line-height:1.2}
+.hero-stats div span{font-size:12.5px;color:var(--ink-3)}
+.hero-visual{position:relative;min-height:330px}
+.hero-visual svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 34px rgba(120,40,110,.14))}
+@media(max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:26px;padding:38px 0 42px}
+  .hero-visual{order:-1;min-height:0;max-width:460px}
+}
+
+/* ============ 三栏门户 ============ */
+.layout{
+  display:grid;grid-template-columns:178px minmax(0,1fr) 246px;gap:26px;
+  padding:34px 0 60px;align-items:start;
+}
+@media(max-width:1180px){.layout{grid-template-columns:160px minmax(0,1fr) 230px;gap:20px}}
+@media(max-width:1024px){
+  .layout{grid-template-columns:minmax(0,1fr) 258px;gap:22px}
+  .col-left{grid-column:1/-1;order:0}
+  .col-left .chan-box{position:static}
+  .col-left .chan-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .col-left .chan-list a{flex:0 0 auto}
+}
+@media(max-width:740px){
+  .layout{grid-template-columns:minmax(0,1fr);padding:22px 0 44px}
+  .col-right{order:2}
+}
+
+/* 左频道栏 */
+.chan-box,.side-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.chan-box{padding:14px 12px}
+.chan-box h2{font-size:12.5px;letter-spacing:1.6px;color:var(--ink-3);font-weight:600;padding:0 6px 10px;text-transform:uppercase}
+.chan-list{list-style:none;margin:0;padding:0}
+.chan-list a{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding:8px 10px;border-radius:var(--radius-s);font-size:14px;color:var(--ink-2);
+  transition:.15s;
+}
+.chan-list a span{font-size:11.5px;color:var(--ink-3)}
+.chan-list a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.chan-list a:hover span{color:var(--brand-2)}
+.chan-note{margin-top:12px;padding:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-3);line-height:1.6}
+
+/* 主栏 */
+section.block{margin-bottom:38px}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.block-head h2{font-size:21px;letter-spacing:-.2px;position:relative;padding-left:14px}
+.block-head h2::before{
+  content:"";position:absolute;left:0;top:5px;bottom:5px;width:4px;border-radius:2px;
+  background:linear-gradient(180deg,var(--brand-2),var(--accent));
+}
+.block-head .sub{font-size:12.5px;color:var(--ink-3)}
+.block-head .more{font-size:13px;color:var(--brand)}
+
+/* 概览 */
+.overview{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.overview p{color:var(--ink-2);margin-bottom:.8em}
+.overview p:last-child{margin-bottom:0}
+.overview .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tagrow .tg{font-size:12.5px;background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:3px 11px}
+
+/* 精选卡片 */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:740px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:.2s;
+}
+.card:hover{box-shadow:var(--shadow-l);transform:translateY(-2px);border-color:#f0d3e3}
+.card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f3ecf7}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .badge{
+  position:absolute;top:10px;left:10px;font-size:11.5px;padding:3px 9px;border-radius:12px;
+  background:rgba(36,18,38,.78);color:#ffe6f2;backdrop-filter:blur(4px);
+}
+.card .body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:16px;color:var(--ink)}
+.card h3 a{color:inherit}
+.card h3 a:hover{color:var(--brand);text-decoration:none}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.card .tags i{font-style:normal;font-size:11.5px;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:2px 8px}
+.card .desc{font-size:13.2px;color:var(--ink-2);line-height:1.65;margin:0;flex:1}
+.card .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);border-top:1px dashed var(--line);padding-top:8px}
+.card .meta b{color:var(--gold);font-weight:600}
+
+/* 动态列表 */
+.updates{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.updates ul{list-style:none;margin:0;padding:0}
+.updates li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:12px 18px;border-bottom:1px solid #f4eef7;font-size:13.8px}
+.updates li:last-child{border-bottom:0}
+.updates li time{font-size:12.5px;color:var(--brand);font-variant-numeric:tabular-nums}
+.updates li b{color:var(--ink);font-weight:600}
+.updates li span{display:block;color:var(--ink-2);font-size:13px;margin-top:1px}
+@media(max-width:740px){.updates li{grid-template-columns:1fr;gap:2px}}
+
+/* 分类入口 */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:740px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cat{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:13px 14px;box-shadow:var(--shadow);transition:.18s;
+}
+.cat:hover{border-color:#ecc6dd;background:#fffafd;text-decoration:none;transform:translateY(-1px)}
+.cat b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.cat span{font-size:12px;color:var(--ink-3)}
+
+/* 深度解析 */
+.deep{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+.deep h3{font-size:17.5px;margin:24px 0 10px;color:#2c1630;padding-left:12px;border-left:3px solid var(--brand-2)}
+.deep h3:first-child{margin-top:0}
+.deep p{color:var(--ink-2);font-size:14.6px}
+.deep ul{color:var(--ink-2);font-size:14.6px}
+.deep .cmp{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:13.6px}
+.deep .cmp th,.deep .cmp td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.deep .cmp th{background:#faf3f8;color:#5a2a4c;font-weight:600;white-space:nowrap}
+.deep .cmp td{color:var(--ink-2)}
+.deep .note{background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 var(--radius-s) var(--radius-s) 0;padding:12px 16px;font-size:13.6px;color:#6b4a10;margin:14px 0}
+@media(max-width:740px){.deep{padding:18px 16px}.deep .cmp{display:block;overflow-x:auto;white-space:nowrap}}
+
+/* 体验指南 步骤 */
+.steps{display:grid;gap:12px;counter-reset:st}
+.step{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px 16px 60px;position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:st;content:counter(st,decimal-leading-zero);
+  position:absolute;left:16px;top:15px;width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(140deg,var(--brand),var(--accent));color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.5px;
+}
+.step b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+.step p{margin:0;font-size:13.6px;color:var(--ink-2)}
+
+/* FAQ */
+.faq{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.faq details{border-bottom:1px solid #f4eef7}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;padding:14px 18px;font-size:14.6px;font-weight:600;color:#2c1630;
+  list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:18px;color:var(--brand);font-weight:400;transition:.2s}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{background:#fdf6fb}
+.faq .ans{padding:0 18px 15px;font-size:13.8px;color:var(--ink-2);line-height:1.72}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:740px){.comments{grid-template-columns:1fr}}
+.cm{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;box-shadow:var(--shadow)}
+.cm .who{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.cm .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;color:#fff;font-weight:600;flex:0 0 auto}
+.cm .who b{font-size:13px;color:var(--ink)}
+.cm .who time{margin-left:auto;font-size:11.5px;color:var(--ink-3)}
+.cm p{margin:0;font-size:13.3px;color:var(--ink-2);line-height:1.65}
+
+/* 资讯 */
+.news{display:grid;gap:12px}
+.nw{display:grid;grid-template-columns:132px 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.nw img{width:132px;height:100%;object-fit:cover;min-height:96px}
+.nw .nb{padding:12px 14px 12px 0}
+.nw h3{font-size:15px;margin-bottom:4px}
+.nw h3 a{color:var(--ink)}
+.nw h3 a:hover{color:var(--brand);text-decoration:none}
+.nw .d{font-size:11.8px;color:var(--brand);margin-bottom:4px;display:block}
+.nw p{margin:0;font-size:13.2px;color:var(--ink-2)}
+@media(max-width:740px){.nw{grid-template-columns:1fr}.nw img{width:100%;height:150px}.nw .nb{padding:0 14px 13px}}
+
+/* 相关推荐 标签索引 */
+.relbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.reltags{display:flex;flex-wrap:wrap;gap:9px}
+.reltags a{
+  font-size:13.2px;background:#f7f2fb;border:1px solid #ece2f3;border-radius:16px;
+  padding:5px 13px;color:var(--ink-2);transition:.16s;
+}
+.reltags a:hover{background:var(--brand);border-color:var(--brand);color:#fff;text-decoration:none}
+
+/* 榜单 */
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.rank ol{list-style:none;margin:0;padding:0;counter-reset:rk}
+.rank li{counter-increment:rk;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:11px 18px;border-bottom:1px solid #f4eef7;font-size:14px}
+.rank li:last-child{border-bottom:0}
+.rank li::before{
+  content:counter(rk);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;background:#f4edf9;color:var(--ink-3);
+}
+.rank li:nth-child(1)::before{background:linear-gradient(140deg,#e8b93f,#c98f10);color:#fff}
+.rank li:nth-child(2)::before{background:linear-gradient(140deg,#c2c8d4,#96a0b2);color:#fff}
+.rank li:nth-child(3)::before{background:linear-gradient(140deg,#d99a6c,#b87347);color:#fff}
+.rank li b{font-weight:600;color:var(--ink)}
+.rank li b a{color:inherit}
+.rank li b a:hover{color:var(--brand);text-decoration:none}
+.rank li em{font-style:normal;font-size:12px;color:var(--ink-3)}
+.rank li .val{font-size:13px;color:var(--brand);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* 时间线 */
+.tl{position:relative;padding-left:22px;list-style:none;margin:0}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand-2),#e4d6ef)}
+.tl li{position:relative;padding-bottom:14px}
+.tl li::before{content:"";position:absolute;left:-22px;top:7px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--brand-2)}
+.tl b{display:block;font-size:14px;color:var(--ink)}
+.tl span{font-size:12.2px;color:var(--brand)}
+.tl p{margin:2px 0 0;font-size:13.2px;color:var(--ink-2)}
+
+/* 右栏 */
+.side-box{padding:15px 15px 16px;margin-bottom:18px}
+.side-box h2{font-size:13px;letter-spacing:1.2px;color:var(--ink-3);font-weight:600;margin-bottom:10px;text-transform:uppercase}
+.side-box ol,.side-box ul{list-style:none;margin:0;padding:0}
+.side-box li{padding:8px 0;border-bottom:1px dashed #f1e9f5;font-size:13.4px;line-height:1.55}
+.side-box li:last-child{border-bottom:0;padding-bottom:0}
+.side-box li a{color:var(--ink-2);display:block}
+.side-box li a:hover{color:var(--brand);text-decoration:none}
+.side-box li small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:1px}
+.side-cta{
+  background:linear-gradient(150deg,#3a1a44,#7a2a63);color:#fbe9f5;border:0;
+}
+.side-cta h2{color:#ffc9e6}
+.side-cta p{font-size:12.8px;line-height:1.65;color:#efd6e8;margin-bottom:10px}
+.side-cta .btn{width:100%;justify-content:center;font-size:13.5px;padding:9px 14px;background:#fff;color:#7a2a63}
+.side-cta .btn:hover{background:#ffe4f1;text-decoration:none}
+.side-empty{font-size:12.8px;color:var(--ink-3);padding:6px 0}
+
+/* ============ 页尾 ============ */
+footer.site{background:#22131f;color:#cbb8c6;padding:44px 0 26px;border-top:3px solid var(--brand)}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.ft .fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ft .fbrand b{color:#fff;font-size:16px}
+.ft p{font-size:13px;color:#a992a2;line-height:1.7;margin:0 0 10px}
+.ft h4{font-size:13px;color:#fff;margin-bottom:10px;letter-spacing:.6px}
+.ft ul{list-style:none;margin:0;padding:0}
+.ft li{margin-bottom:6px}
+.ft li a{color:#b9a0b2;font-size:13px}
+.ft li a:hover{color:#ffbfe1;text-decoration:none}
+.ft-bottom{border-top:1px solid #3a2736;padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#8f7a89}
+@media(max-width:1024px){.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.ft{grid-template-columns:1fr;gap:22px}}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="stick">
+  <div class="notice" role="status" aria-label="站内更新公告">
+    <div class="wrap">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="nt-list">
+        <span><b>本周新增</b> 14 条角色互动条目</span>
+        <span>《雨夜咖啡馆》第 6 章剧情分支已上线</span>
+        <span>好感度机制专题更新 3 篇解析</span>
+        <span>11 月 25 日榜单已刷新</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap hd">
+      <a class="brand" href="/#top" aria-label="可以xx妹子的模拟游戏 首页">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d8468f"/><stop offset="1" stop-color="#3b2a8f"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#lg1)"/>
+          <path d="M24 34c-6.5-4.3-10-7.7-10-11.6A5.4 5.4 0 0 1 24 18a5.4 5.4 0 0 1 10 4.4C34 26.3 30.5 29.7 24 34z" fill="#fff" opacity=".95"/>
+          <circle cx="15" cy="14.5" r="2" fill="#fff" opacity=".7"/>
+          <circle cx="33" cy="14.5" r="2" fill="#fff" opacity=".7"/>
+        </svg>
+        <span class="txt"><b>可以xx妹子的模拟游戏</b><small>interactive romance sim</small></span>
+      </a>
+
+      <nav class="main" aria-label="主导航">
+        <a href="/#overview">领域概览</a>
+        <a href="/#picks">精选条目</a>
+        <a href="/#updates">最新动态</a>
+        <a href="/#cats">玩法分类</a>
+        <a href="/#deep">深度解析</a>
+        <a href="/#guide">体验指南</a>
+        <a href="/#faq">常见问答</a>
+        <a href="/#rank">热度榜</a>
+      </nav>
+
+      <form class="search" role="search" id="searchForm" onsubmit="return false;">
+        <label class="sr-only" for="q">搜索条目名称或类型</label>
+        <input id="q" type="search" placeholder="搜条目 / 类型" autocomplete="off">
+        <button type="submit" id="searchBtn">查找</button>
+      </form>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- ============ 首屏 ============ -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="eyebrow"><i aria-hidden="true"></i>角色互动 · 剧情分支 · 好感度系统</span>
+        <h1>可以xx妹子的模拟游戏</h1>
+        <p class="lead">从雨夜咖啡馆到夏末天文社，这里的每一条目都围绕具体角色、具体好感度节点和具体分支选择展开。你可以先看条目机制再决定投入时间，也可以按类型横向比较不同作品的情绪节奏与结局数量。</p>
+        <div class="cta">
+          <a class="btn primary" href="/#picks">浏览精选条目</a>
+          <a class="btn ghost" href="/#guide">看新人入门路径</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>146</b><span>收录条目</span></div>
+          <div><b>38</b><span>剧情分支解析</span></div>
+          <div><b>9</b><span>玩法类型</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 520 380" role="presentation">
+          <defs>
+            <linearGradient id="hv1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe9f5"/><stop offset="1" stop-color="#ece7ff"/>
+            </linearGradient>
+            <linearGradient id="hv2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#a1256e"/><stop offset="1" stop-color="#d8468f"/>
+            </linearGradient>
+            <linearGradient id="hv3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3b2a8f"/><stop offset="1" stop-color="#6d4fd6"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="12" width="504" height="356" rx="26" fill="url(#hv1)" stroke="#f0dcea"/>
+          <!-- 主对话面板 -->
+          <rect x="46" y="52" width="300" height="196" rx="18" fill="#fff" stroke="#f0dcea" stroke-width="1.5"/>
+          <circle cx="92" cy="102" r="24" fill="url(#hv2)"/>
+          <path d="M92 114c-7-4.6-10.8-8.2-10.8-12.4A5.8 5.8 0 0 1 92 97a5.8 5.8 0 0 1 10.8 4.6c0 4.2-3.8 7.8-10.8 12.4z" fill="#fff" opacity=".9"/>
+          <rect x="130" y="86" width="150" height="10" rx="5" fill="#e9dcef"/>
+          <rect x="130" y="106" width="106" height="10" rx="5" fill="#f3e9f7"/>
+          <rect x="70" y="150" width="252" height="9" rx="4.5" fill="#efe6f4"/>
+          <rect x="70" y="170" width="214" height="9" rx="4.5" fill="#f3ecf7"/>
+          <rect x="70" y="192" width="90" height="26" rx="13" fill="url(#hv2)"/>
+          <rect x="172" y="192" width="90" height="26" rx="13" fill="#f6edf9" stroke="#ecd9e6"/>
+          <!-- 好感度条 -->
+          <rect x="368" y="52" width="104" height="196" rx="16" fill="#fff" stroke="#f0dcea" stroke-width="1.5"/>
+          <text x="384" y="78" font-size="11" fill="#9b86a6" font-family="sans-serif">好感度</text>
+          <g>
+            <rect x="384" y="92" width="72" height="9" rx="4.5" fill="#f2e8f6"/>
+            <rect x="384" y="92" width="58" height="9" rx="4.5" fill="url(#hv2)"/>
+            <rect x="384" y="112" width="72" height="9" rx="4.5" fill="#f2e8f6"/>
+            <rect x="384" y="112" width="44" height="9" rx="4.5" fill="url(#hv3)"/>
+            <rect x="384" y="132" width="72" height="9" rx="4.5" fill="#f2e8f6"/>
+            <rect x="384" y="132" width="30" height="9" rx="4.5" fill="#b07d1f"/>
+          </g>
+          <text x="384" y="168" font-size="10.5" fill="#9b86a6" font-family="sans-serif">分支节点</text>
+          <circle cx="390" cy="188" r="5" fill="#d8468f"/>
+          <circle cx="406" cy="188" r="5" fill="#e6d9ee"/>
+          <circle cx="422" cy="188" r="5" fill="#e6d9ee"/>
+          <circle cx="438" cy="188" r="5" fill="#b07d1f"/>
+          <text x="384" y="222" font-size="10.5" fill="#9b86a6" font-family="sans-serif">6 / 9 结局</text>
+          <!-- 底部剧情卡片 -->
+          <rect x="46" y="264" width="136" height="76" rx="14" fill="#fff" stroke="#f0dcea" stroke-width="1.5"/>
+          <rect x="60" y="278" width="42" height="42" rx="10" fill="#fbe9f3"/>
+          <rect x="112" y="282" width="56" height="8" rx="4" fill="#ecd9e6"/>
+          <rect x="112" y="296" width="40" height="8" rx="4" fill="#f4eaf8"/>
+          <rect x="60" y="326" width="108" height="6" rx="3" fill="#f4eaf8"/>
+
+          <rect x="194" y="264" width="136" height="76" rx="14" fill="#fff" stroke="#f0dcea" stroke-width="1.5"/>
+          <rect x="208" y="278" width="42" height="42" rx="10" fill="#eeecfb"/>
+          <rect x="260" y="282" width="56" height="8" rx="4" fill="#e3dcf7"/>
+          <rect x="260" y="296" width="40" height="8" rx="4" fill="#f2eefb"/>
+          <rect x="208" y="326" width="108" height="6" rx="3" fill="#f2eefb"/>
+
+          <rect x="342" y="264" width="130" height="76" rx="14" fill="url(#hv3)"/>
+          <text x="358" y="292" font-size="11.5" fill="#d9d2ff" font-family="sans-serif">今日推荐</text>
+          <text x="358" y="314" font-size="13" fill="#ffffff" font-family="sans-serif" font-weight="bold">雨夜咖啡馆</text>
+          <rect x="358" y="322" width="66" height="6" rx="3" fill="#8a76e6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 三栏 ============ -->
+  <div class="wrap layout">
+
+    <!-- 左频道 -->
+    <aside class="col-left">
+      <div class="chan-box">
+        <h2>玩法频道</h2>
+        <ul class="chan-list">
+          <li><a href="/#cats">恋爱养成 <span>32</span></a></li>
+          <li><a href="/#cats">剧情分支 <span>28</span></a></li>
+          <li><a href="/#cats">日常陪伴 <span>21</span></a></li>
+          <li><a href="/#cats">校园题材 <span>19</span></a></li>
+          <li><a href="/#cats">悬疑推理 <span>16</span></a></li>
+          <li><a href="/#cats">古风设定 <span>14</span></a></li>
+          <li><a href="/#cats">经营模拟 <span>11</span></a></li>
+          <li><a href="/#cats">多结局收集 <span>9</span></a></li>
+          <li><a href="/#cats">文字冒险 <span>8</span></a></li>
+          <li><a href="/#cats">语音互动 <span>6</span></a></li>
+        </ul>
+        <div class="chan-note">条目按“情绪节奏 + 分支密度”标注，方便横向比较后再决定投入时间。</div>
+      </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <div class="col-main">
+
+      <!-- 1 概览 -->
+      <section class="block" id="overview">
+        <div class="block-head">
+          <h2>领域概览：角色互动模拟包含哪些方向</h2>
+          <span class="sub">更新于 2026-11-25</span>
+        </div>
+        <div class="overview">
+          <p>“可以xx妹子的模拟游戏”在当前语境下，主要指以角色关系推进为核心的一类互动作品：玩家通过对话选项、日常安排、礼物与事件触发，改变角色对玩家的态度，并沿不同分支走向多个结局。它并不是单一玩法，而是一个由若干子方向组成的集合。</p>
+          <p>第一类是<strong>日常陪伴型</strong>，节奏慢、事件密度低，重点在长期对话积累与生活细节，例如《雨夜咖啡馆》《夏末天文社》。第二类是<strong>剧情分支型</strong>，主线推进强烈，选项影响面大，常见于《第七号信箱》《雾港夜航》这类带悬疑骨架的作品。第三类是<strong>经营模拟型</strong>，把关系推进嵌进店铺、社团或工作室的运营循环里，好感度与资源分配互相牵制。</p>
+          <p>此外还有<strong>多结局收集型</strong>与<strong>语音互动型</strong>两条支线：前者强调结局数量与达成条件，后者把演出重心放在配音与即时反馈上。判断一个条目是否值得投入，通常看三件事——分支节点是否可回溯、好感度增长是否有清晰反馈、结局是否与前期选择真正对应。</p>
+          <div class="tagrow">
+            <span class="tg">好感度节点</span>
+            <span class="tg">剧情分支回看</span>
+            <span class="tg">结局条件</span>
+            <span class="tg">日常事件触发</span>
+            <span class="tg">角色语音演出</span>
+            <span class="tg">单周目时长</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 精选 -->
+      <section class="block" id="picks">
+        <div class="block-head">
+          <h2>精选条目推荐</h2>
+          <span class="sub">按分支密度与情绪节奏排序</span>
+        </div>
+        <div class="cards" id="pickGrid">
+
+          <article class="card" data-k="雨夜咖啡馆 日常陪伴 剧情分支">
+            <div class="thumb"><span class="badge">日常陪伴</span>
+              <img src="https://picsum.photos/seed/yykafei-01/400/300" width="400" height="300" loading="lazy" alt="雨夜咖啡馆剧情场景封面">
+            </div>
+            <div class="body">
+              <h3><a href="/#deep">雨夜咖啡馆</a></h3>
+              <div class="tags"><i>剧情分支</i><i>慢节奏</i><i>夜班设定</i></div>
+              <p class="desc">以一间深夜营业的咖啡馆为舞台，六位常客各自带一段未讲完的往事。选项影响的是“倾听程度”而非直接好感，分支藏在细节回应里。</p>
+              <div class="meta"><span>单周目 6.5 小时</span><b>9.1 分</b></div>
+            </div>
+          </article>
+
+          <article class="card" data-k="夏末天文社 校园题材 恋爱养成">
+            <div class="thumb"><span class="badge">校园题材</span>
+              <img src="https://picsum.photos/seed/xiamo-tianwen-02/400/300" width="400" height="300" loading="lazy" alt="夏末天文社社团活动封面">
+            </div>
+            <div class="body">
+              <h3><a href="/#deep">夏末天文社</a></h3>
+              <div class="tags"><i>校园</i><i>社团经营</i><i>多结局</i></div>
+              <p class="desc">把社团招新、观测排班与成员关系绑在一起，好感度提升会直接影响活动出席率。适合喜欢“安排日程”而不是只点对话的玩家。</p>
+              <div class="meta"><span>单周目 8 小时</span><b>8.8 分</b></div>
+            </div>
+          </article>
+
+          <article class="card" data-k="第七号信箱 悬疑推理 文字冒险">
+            <div class="thumb"><span class="badge">悬疑推理</span>
+              <img src="https://picsum.photos/seed/diqixinxiang-03/400/300" width="400" height="300" loading="lazy" alt="第七号信箱推理线索封面">
+            </div>
+            <div class="body">
+              <h3><a href="/#deep">第七号信箱</a></h3>
+              <div class="tags"><i>文字冒险</i><i>线索拼合</i><i>高分支</i></div>
+              <p class="desc">每封信是一段可回看的选择记录，关键节点会要求你复述前文细节。答错不会立刻失败，但会悄悄关闭一条支线，重玩价值高。</p>
+              <div class="meta"><span>单周目 5 小时</span><b>9.3 分</b></div>
+            </div>
+          </article>
+
+          <article class="card" data-k="雾港夜航 剧情分支 悬疑">
+            <div class="thumb"><span class="badge">剧情分支</span>
+              <img src="https://picsum.photos/seed/wugang-yehang-04/400/300" width="400" height="300" loading="lazy" alt="雾港夜航港口夜景封面">
+            </div>
+            <div class="body">
+              <h3><a href="/#deep">雾港夜航</a></h3>
+              <div class="tags"><i>悬疑</i><i>时间压力</i><i>12 结局</i></div>
+              <p class="desc">每个夜晚只能见一个人，选择本身即排他。十二个结局中有四个是“共同结局”，需要在前三天平均分配时间才可能解锁。</p>
+              <div class="meta"><span>单周目 7 小时</span><b>9.0 分</b></div>
+            </div>
+          </article>
+
+          <article class="card" data-k="青石巷书铺 古风设定 经营模拟">
+            <div class="thumb"><span class="badge">古风设定</span>
+              <img src="https://picsum.photos/seed/qingshixiang-05/400/300" width="400" height="300" loading="lazy" alt="青石巷书铺古风街景封面">
+            </div>
+            <div class="body">
+              <h3><a href="/#deep">青石巷书铺</a></h3>
+              <div class="tags"><i>经营模拟</i><i>古风</i><i>书信往来</i></div>
+              <p class="desc">白天经营书铺，夜里回信。经营收益决定你能买下哪些旧书，而旧书内容又会解锁新的话题，两条线互为条件。</p>
+              <div class="meta"><span>单周目 10 小时</span><b>8.6 分</b></div>
+            </div>
+          </article>
+
+          <article class="card" data-k="午后电台 语音互动 日常陪伴">
+            <div class="thumb"><span class="badge">语音互动</span>
+              <img src="https://picsum.photos/seed/wuhou-diantai-06/400/300" width="400" height="300" loading="lazy" alt="午后电台录音间封面">
+            </div>
+            <div class="body">
+              <h3><a href="/#deep">午后电台</a></h3>
+              <div class="tags"><i>语音演出</i><i>轻量</i><i>单线推进</i></div>
+              <p class="desc">全流程配音，选项偏情绪回应而非策略。适合碎片时间，每段十五分钟左右，但结局判定只看三次关键回应，容错率较低。</p>
+              <div class="meta"><span>单周目 3 小时</span><b>8.4 分</b></div>
+            </div>
+          </article>
+
+        </div>
+        <p id="noResult" class="side-empty" hidden>没有找到匹配的条目，试试“咖啡馆”“校园”“悬疑”这类类型词。</p>
+      </section>
+
+      <!-- 3 动态 -->
+      <section class="block" id="updates">
+        <div class="block-head">
+          <h2>最新更新与热播动态</h2>
+          <span class="sub">2026-11-25 汇总</span>
+        </div>
+        <div class="updates">
+          <ul>
+            <li><time>今天 09:30</time><div><b>《雨夜咖啡馆》</b><span>第 6 章“打烊之后”上线，新增两条倾听分支与一段雨天独白。</span></div></li>
+            <li><time>今天 08:10</time><div><b>《夏末天文社》</b><span>观测排班表调整，成员出席率与好感度的关联权重下调。</span></div></li>
+            <li><time>昨天 21:40</time><div><b>《第七号信箱》</b><span>第 3 封信的解密提示补全，此前三条线索存在指向歧义。</span></div></li>
+            <li><time>昨天 18:05</time><div><b>《雾港夜航》</b><span>新增“共同结局”达成条件说明，可在结局图鉴内查看。</span></div></li>
+            <li><time>11 月 22 日</time><div><b>《青石巷书铺》</b><span>秋季书目更新 12 种，其中 4 种会触发夜间回信事件。</span></div></li>
+            <li><time>11 月 20 日</time><div><b>《午后电台》</b><span>第三期特别篇配音完成，追加一段可重复收听的录音。</span></div></li>
+            <li><time>11 月 18 日</time><div><b>好感度机制专题</b><span>更新“隐性好感”与“显性数值”的区别解析，附三个对照案例。</span></div></li>
+            <li><time>11 月 15 日</time><div><b>《春日信箱》</b><span>限时活动“旧信重读”开启，可回看已关闭分支的原始选项。</span></div></li>
+            <li><time>11 月 12 日</time><div><b>《夜行列车》</b><span>新增第 9 节车厢场景，含一处可选的高风险回应。</span></div></li>
+            <li><time>11 月 8 日</time><div><b>《慢递花店》</b><span>花材系统与话题解锁打通，送出的花会改变后续对话起点。</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4 分类入口 -->
+      <section class="block" id="cats">
+        <div class="block-head">
+          <h2>分类入口</h2>
+          <span class="sub">按玩法类型定位条目</span>
+        </div>
+        <div class="cats">
+          <a class="cat" href="/#picks"><b>恋爱养成</b><span>关系推进 · 32 条</span></a>
+          <a class="cat" href="/#picks"><b>剧情分支</b><span>节点回看 · 28 条</span></a>
+          <a class="cat" href="/#picks"><b>日常陪伴</b><span>慢节奏 · 21 条</span></a>
+          <a class="cat" href="/#picks"><b>校园题材</b><span>社团与课程 · 19 条</span></a>
+          <a class="cat" href="/#picks"><b>悬疑推理</b><span>线索拼合 · 16 条</span></a>
+          <a class="cat" href="/#picks"><b>古风设定</b><span>书信与旧物 · 14 条</span></a>
+          <a class="cat" href="/#picks"><b>经营模拟</b><span>资源与关系 · 11 条</span></a>
+          <a class="cat" href="/#picks"><b>多结局收集</b><span>结局图鉴 · 9 条</span></a>
+        </div>
+      </section>
+
+      <!-- 5 深度解析 -->
+      <section class="block" id="deep">
+        <div class="block-head">
+          <h2>深度解析：分支结构与好感度机制怎么看</h2>
+          <span class="sub">约 800 字</span>
+        </div>
+        <div class="deep">
+          <h3>一、分支不是越多越好，关键看“可回溯性”</h3>
+          <p>评价一个条目时，分支数量常被当作卖点，但真正影响体验的是分支是否可回溯。《第七号信箱》允许你在每封信结尾回看本次选择，并在答错后保留原分支的浏览权限，这让重玩成本大幅下降；《雾港夜航》则采用排他式设计，见一个人就意味着当晚另一个人缺席，分支不可逆，压力来自时间分配而非记忆。</p>
+          <p>两种做法对应不同的玩家偏好：前者适合愿意反复推敲细节的人，后者适合接受“一次选择即定调”的人。看到“12 结局”“40 分支”这类宣传时，先确认是否存在分支回看功能，比数字本身更重要。</p>
+
+          <h3>二、显性好感与隐性好感</h3>
+          <p>好感度在多数作品里表现为一个可见数值，但并非所有条目都采用显性设计。可对照下表判断：</p>
+          <table class="cmp">
+            <thead><tr><th>机制类型</th><th>表现方式</th><th>典型条目</th><th>适合谁</th></tr></thead>
+            <tbody>
+              <tr><td>显性数值</td><td>进度条或数字直接可见，选项后立即变化</td><td>《夏末天文社》</td><td>喜欢规划与优化的玩家</td></tr>
+              <tr><td>隐性好感</td><td>通过语气、称呼、出场频率间接体现</td><td>《雨夜咖啡馆》</td><td>偏好沉浸、不爱算数的玩家</td></tr>
+              <tr><td>事件触发式</td><td>不显示数值，达到条件后解锁专属场景</td><td>《青石巷书铺》</td><td>喜欢探索与惊喜的玩家</td></tr>
+            </tbody>
+          </table>
+          <p>显性机制反馈快，但容易让玩家把关系推进当成数值游戏；隐性机制沉浸感强，代价是试错成本高，一次误判可能要重玩半小时。选择前先想清楚自己更能接受哪一种挫败。</p>
+
+          <h3>三、单周目时长与信息密度</h3>
+          <p>单周目 3 小时的《午后电台》与 10 小时的《青石巷书铺》并不存在优劣，差别在于信息密度。前者每十五分钟安排一次情绪高点，后者把大量时间放在经营循环与旧书收集上，对话只是其中一环。判断是否适合自己，可以看两个指标：</p>
+          <ul>
+            <li><strong>有效对话占比</strong>：一小时内真正推进关系的内容有多少分钟。低于三成的条目，多半把重心放在解谜或经营上。</li>
+            <li><strong>关键节点间隔</strong>：两次重要选择之间隔多久。间隔过长，中途容易失去方向感；间隔过短，选择会显得廉价。</li>
+          </ul>
+          <div class="note">经验值：单周目 5—7 小时、关键节点间隔 25—40 分钟的条目，通常是节奏最稳的一档，也最容易在第一次通关后愿意再开一周目。</div>
+
+          <h3>四、结局判定通常看哪几个变量</h3>
+          <p>大多数条目的结局由三到四个变量共同决定，而不是单一的最终选择。常见组合是：累计好感层级、关键节点的立场一致性、特定事件是否触发、以及时间或资源是否达标。以《雾港夜航》为例，共同结局要求前三天时间分配接近平均，且至少触发两次夜间对话；只要其中一项缺失，就会落入个人结局线。</p>
+          <p>因此，若目标是收集全部结局，比起反复读档，更有效的方式是先确认结局图鉴里每个结局标注的判定条件，再倒推前期的分配策略。多数条目会在通关一次后开放条件说明，这也是为什么第一次通关不必追求完美。</p>
+        </div>
+      </section>
+
+      <!-- 6 体验指南 -->
+      <section class="block" id="guide">
+        <div class="block-head">
+          <h2>体验指南：怎么安排顺序与判断投入</h2>
+          <span class="sub">四个步骤</span>
+        </div>
+        <div class="steps">
+          <div class="step"><b>先按情绪节奏选类型，而不是按画面</b><p>想放松就看日常陪伴型，想动脑就看悬疑分支型。画面精致但节奏不匹配，往往撑不过两小时。</p></div>
+          <div class="step"><b>用前三十分钟判断反馈速度</b><p>留意第一次选项之后，角色反应是否有明显变化。若三十分钟内没有任何可感知的回应，后续大概率同样迟缓。</p></div>
+          <div class="step"><b>确认分支是否可回看</b><p>可回看意味着你能放心尝试高风险选项；不可回看则建议第一次走稳妥路线，把极端选项留到二周目。</p></div>
+          <div class="step"><b>首次通关不追完美结局</b><p>多数条目在通关一次后才开放结局条件与图鉴，先拿到一个结局，再决定是否补全，效率更高。</p></div>
+        </div>
+      </section>
+
+      <!-- 7 FAQ -->
+      <section class="block" id="faq">
+        <div class="block-head">
+          <h2>常见问答</h2>
+          <span class="sub">围绕具体机制</span>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>这类条目一般多久更新一次剧情？</summary>
+            <div class="ans">分两种节奏：日常陪伴型多为章节式更新，间隔三到六周，每次一到两章；剧情分支型常按“封”或“夜”为单位，更新更慢但单次内容更长。《雨夜咖啡馆》目前是每三周更新一章，《第七号信箱》则是每六周更新一封信。</div>
+          </details>
+          <details>
+            <summary>显性好感度和隐性好感度，哪种更适合新手？</summary>
+            <div class="ans">新手更适合显性数值，例如《夏末天文社》，因为每次选择后能立刻看到变化，便于建立判断标准。隐性机制更依赖语感与细节记忆，第一次接触容易误判，建议先玩一两个显性条目再尝试。</div>
+          </details>
+          <details>
+            <summary>《雾港夜航》和《第七号信箱》有什么区别？</summary>
+            <div class="ans">两者都带悬疑骨架，但结构不同。前者是排他式时间分配，每晚只能见一个人，压力来自取舍；后者是线索拼合，允许回看选择，压力来自记忆与推理。前者重策略，后者重细节。</div>
+          </details>
+          <details>
+            <summary>第一次接触应该从哪个条目开始？</summary>
+            <div class="ans">如果偏好轻量，可以从《午后电台》入手，单段十五分钟，节奏清晰；如果想要完整体验分支结构，建议《雨夜咖啡馆》，它的分支密度适中且有回看功能，容错较高。</div>
+          </details>
+          <details>
+            <summary>多结局条目的评判标准通常是什么？</summary>
+            <div class="ans">一般看三点：结局是否与前期选择真正对应、是否存在凑数结局、结局图鉴是否说明达成条件。前两点决定重玩价值，第三点决定收集成本。只有结局数量多但条件模糊的条目，实际体验往往不如结局少而清晰的。</div>
+          </details>
+          <details>
+            <summary>经营模拟型条目会不会挤占对话内容？</summary>
+            <div class="ans">会有一定挤占，关键看两条线是否互为条件。《青石巷书铺》用经营收益换取旧书、旧书再解锁话题，两条线互相推动；如果经营只是独立小游戏、与关系推进无关，那部分时间基本可以视为纯等待。</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8 评论 -->
+      <section class="block" id="reviews">
+        <div class="block-head">
+          <h2>玩家评论</h2>
+          <span class="sub">近期 16 条</span>
+        </div>
+        <div class="comments">
+          <div class="cm"><div class="who"><span class="av" style="background:#d8468f">柚</span><b>柚子汽水</b><time>今天 10:12</time></div><p>《雨夜咖啡馆》第 6 章的雨天独白写得克制，没有强行煽情，这种分寸感挺难得。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#3b2a8f">夜</span><b>夜航班机</b><time>今天 09:05</time></div><p>《雾港夜航》的共同结局条件我算了三遍，前三天必须接近平均分配，稍微偏心就没了。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#b07d1f">纸</span><b>纸页边缘</b><time>昨天 22:31</time></div><p>《第七号信箱》回看功能是加分项，但第 3 封信之前的线索指向确实有点歧义，改得及时。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#2f7d63">夏</span><b>夏末观测</b><time>昨天 20:48</time></div><p>社团排班表调整之后，出席率没那么难堆了，之前为了好感度天天排班，反而没时间看对话。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#a1256e">慢</span><b>慢递信使</b><time>昨天 19:20</time></div><p>《青石巷书铺》经营部分偏长，中途有段时间几乎没推进关系，耐心不够的可能撑不住。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#6d4fd6">午</span><b>午后三点</b><time>11 月 24 日</time></div><p>《午后电台》配音很稳，但结局只看三次关键回应，容错确实低，我第一次直接走偏了。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#c2568b">春</span><b>春日邮差</b><time>11 月 24 日</time></div><p>“旧信重读”活动挺好用，能看到当初关闭的分支原始选项，补完结局方便很多。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#4a6fa5">列</span><b>列车第九节</b><time>11 月 23 日</time></div><p>《夜行列车》新增的第九节车厢那段高风险回应，选对了确实会改变后面两节的气氛。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#8a5a2b">花</span><b>花材清单</b><time>11 月 23 日</time></div><p>《慢递花店》送花改对话起点这个设计不错，但花材种类多起来之后，反而不知道该送哪个。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#2c6e8f">观</span><b>观察者小陈</b><time>11 月 22 日</time></div><p>隐性好感的条目对新手不太友好，我第一次玩《雨夜咖啡馆》完全没意识到自己误判了语气。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#9a3d6b">一</span><b>一只夜猫</b><time>11 月 21 日</time></div><p>单周目十小时的条目我现在基本不碰了，节奏太散，中途容易断掉。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#577a3a">算</span><b>算数不加糖</b><time>11 月 21 日</time></div><p>结局图鉴标注条件之后，收集效率高了不少，以前是全靠反复读档试。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#b04a3a">雾</span><b>雾里看灯</b><time>11 月 20 日</time></div><p>排他式设计我挺喜欢，虽然压力大，但每次选择都有重量，比可以无限反悔的更投入。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#3d5a8a">青</span><b>青石巷口</b><time>11 月 19 日</time></div><p>《青石巷书铺》秋季那批书目里有一本会触发夜间回信，我是偶然试出来的，惊喜感很强。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#8a6f2c">第</span><b>第七封信</b><time>11 月 18 日</time></div><p>分支回看功能希望更多条目能跟上，现在有的还是只能靠记笔记。</p></div>
+          <div class="cm"><div class="who"><span class="av" style="background:#6b3a7a">半</span><b>半页笔记</b><time>11 月 17 日</time></div><p>整体来说，先看机制说明再进游戏，比直接开玩省时间，尤其是多结局那几部。</p></div>
+        </div>
+      </section>
+
+      <!-- 9 资讯 -->
+      <section class="block" id="news">
+        <div class="block-head">
+          <h2>相关资讯</h2>
+          <span class="sub">11 月动态</span>
+        </div>
+        <div class="news">
+          <article class="nw">
+            <img src="https://picsum.photos/seed/news-kafei06/600/400" width="600" height="400" loading="lazy" alt="雨夜咖啡馆第六章更新资讯配图">
+            <div class="nb"><span class="d">2026-11-25</span><h3><a href="/#updates">《雨夜咖啡馆》第六章“打烊之后”上线</a></h3><p>本次更新追加两条倾听分支，并把雨天独白设为可重复回看的段落。</p></div>
+          </article>
+          <article class="nw">
+            <img src="https://picsum.photos/seed/news-xinxiang03/600/400" width="600" height="400" loading="lazy" alt="第七号信箱线索提示补全资讯配图">
+            <div class="nb"><span class="d">2026-11-24</span><h3><a href="/#updates">《第七号信箱》第三封信解密提示补全</a></h3><p>此前三条线索存在指向歧义，更新后增加了复述引导，降低误判率。</p></div>
+          </article>
+          <article class="nw">
+            <img src="https://picsum.photos/seed/news-wugang12/600/400" width="600" height="400" loading="lazy" alt="雾港夜航共同结局说明资讯配图">
+            <div class="nb"><span class="d">2026-11-23</span><h3><a href="/#deep">《雾港夜航》公开共同结局达成条件</a></h3><p>结局图鉴内新增判定说明，前三天时间分配成为关键变量。</p></div>
+          </article>
+          <article class="nw">
+            <img src="https://picsum.photos/seed/news-tianwen08/600/400" width="600" height="400" loading="lazy" alt="夏末天文社排班权重调整资讯配图">
+            <div class="nb"><span class="d">2026-11-22</span><h3><a href="/#updates">《夏末天文社》调整出席率与好感度权重</a></h3><p>排班压力下降，社团经营不再明显挤压对话时间。</p></div>
+          </article>
+          <article class="nw">
+            <img src="https://picsum.photos/seed/news-qingshi11/600/400" width="600" height="400" loading="lazy" alt="青石巷书铺秋季书目更新资讯配图">
+            <div class="nb"><span class="d">2026-11-20</span><h3><a href="/#updates">《青石巷书铺》秋季书目更新 12 种</a></h3><p>其中 4 种可触发夜间回信事件，与经营收益形成新的循环。</p></div>
+          </article>
+          <article class="nw">
+            <img src="https://picsum.photos/seed/news-jizhi07/600/400" width="600" height="400" loading="lazy" alt="好感度机制专题更新资讯配图">
+            <div class="nb"><span class="d">2026-11-18</span><h3><a href="/#deep">好感度机制专题更新：隐性好感与显性数值</a></h3><p>新增三个对照案例，说明不同反馈方式对试错成本的影响。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10 相关推荐 -->
+      <section class="block" id="related">
+        <div class="block-head">
+          <h2>相关推荐</h2>
+          <span class="sub">延伸方向</span>
+        </div>
+        <div class="relbox">
+          <div class="reltags">
+            <a href="/#deep">分支回看机制</a>
+            <a href="/#deep">隐性好感判定</a>
+            <a href="/#deep">结局条件倒推</a>
+            <a href="/#guide">单周目时长选择</a>
+            <a href="/#picks">书信往来设定</a>
+            <a href="/#picks">社团经营玩法</a>
+            <a href="/#picks">排他式时间分配</a>
+            <a href="/#faq">语音演出条目</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 补充：榜单 + 时间线 -->
+      <section class="block" id="rank">
+        <div class="block-head">
+          <h2>热度榜与条目时间线</h2>
+          <span class="sub">截至 2026-11-25</span>
+        </div>
+        <div class="rank">
+          <ol>
+            <li><b><a href="/#picks">第七号信箱</a></b><em>文字冒险 · 高分支</em><span class="val">9.3</span></li>
+            <li><b><a href="/#picks">雨夜咖啡馆</a></b><em>日常陪伴 · 慢节奏</em><span class="val">9.1</span></li>
+            <li><b><a href="/#picks">雾港夜航</a></b><em>悬疑 · 12 结局</em><span class="val">9.0</span></li>
+            <li><b><a href="/#picks">夏末天文社</a></b><em>校园 · 社团经营</em><span class="val">8.8</span></li>
+            <li><b><a href="/#picks">青石巷书铺</a></b><em>古风 · 经营模拟</em><span class="val">8.6</span></li>
+            <li><b><a href="/#picks">午后电台</a></b><em>语音演出 · 轻量</em><span class="val">8.4</span></li>
+          </ol>
+        </div>
+        <div class="deep" style="margin-top:16px">
+          <h3 style="margin-top:0">近期条目时间线</h3>
+          <ul class="tl">
+            <li><span>2026-11-25</span><b>《雨夜咖啡馆》第六章上线</b><p>新增两条倾听分支，雨天独白可回看。</p></li>
+            <li><span>2026-11-24</span><b>《第七号信箱》解密提示补全</b><p>第三封信的线索指向歧义得到修正。</p></li>
+            <li><span>2026-11-22</span><b>《夏末天文社》权重调整</b><p>出席率对好感度的影响下调，经营压力减轻。</p></li>
+            <li><span>2026-11-20</span><b>《青石巷书铺》秋季书目更新</b><p>12 种新书，4 种触发夜间回信事件。</p></li>
+            <li><span>2026-11-15</span><b>《春日信箱》限时活动开启</b><p>“旧信重读”可回看已关闭分支的原始选项。</p></li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 右辅助栏 -->
+    <aside class="col-right">
+      <div class="side-box">
+        <h2>本周热度</h2>
+        <ol>
+          <li><a href="/#picks">第七号信箱</a><small>线索拼合 · 9.3</small></li>
+          <li><a href="/#picks">雨夜咖啡馆</a><small>第六章刚更新</small></li>
+          <li><a href="/#picks">雾港夜航</a><small>共同结局说明</small></li>
+          <li><a href="/#picks">夏末天文社</a><small>权重调整</small></li>
+          <li><a href="/#picks">青石巷书铺</a><small>秋季书目</small></li>
+        </ol>
+      </div>
+
+      <div class="side-box">
+        <h2>更新流</h2>
+        <ul>
+          <li><a href="/#updates">雨夜咖啡馆 第 6 章</a><small>今天 09:30</small></li>
+          <li><a href="/#updates">夏末天文社 排班调整</a><small>今天 08:10</small></li>
+          <li><a href="/#updates">第七号信箱 提示补全</a><small>昨天 21:40</small></li>
+          <li><a href="/#updates">雾港夜航 结局说明</a><small>昨天 18:05</small></li>
+          <li><a href="/#updates">青石巷书铺 书目更新</a><small>11 月 22 日</small></li>
+        </ul>
+      </div>
+
+      <div class="side-box">
+        <h2>机制词条</h2>
+        <ul>
+          <li><a href="/#deep">分支回看</a><small>可回溯性判断</small></li>
+          <li><a href="/#deep">显性好感</a><small>数值即时反馈</small></li>
+          <li><a href="/#deep">隐性好感</a><small>语气与称呼变化</small></li>
+          <li><a href="/#deep">事件触发式</a><small>条件解锁场景</small></li>
+        </ul>
+      </div>
+
+      <div class="side-box side-cta">
+        <h2>新人入口</h2>
+        <p>先看体验指南的四步判断法，再挑一个单周目五小时左右的条目试水。</p>
+        <a class="btn" href="/#guide">查看入门路径</a>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <div class="fbrand">
+          <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="13" fill="#a1256e"/>
+            <path d="M24 34c-6.5-4.3-10-7.7-10-11.6A5.4 5.4 0 0 1 24 18a5.4 5.4 0 0 1 10 4.4C34 26.3 30.5 29.7 24 34z" fill="#fff"/>
+          </svg>
+          <b>可以xx妹子的模拟游戏</b>
+        </div>
+        <p>围绕角色互动、剧情分支与好感度机制整理条目与解析，帮助玩家在投入时间前先看清结构。</p>
+        <p>条目信息、评论与资讯均为示例内容，用于展示页面结构。</p>
+      </div>
+      <div>
+        <h4>玩法频道</h4>
+        <ul>
+          <li><a href="/#cats">恋爱养成</a></li>
+          <li><a href="/#cats">剧情分支</a></li>
+          <li><a href="/#cats">日常陪伴</a></li>
+          <li><a href="/#cats">校园题材</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="/#overview">领域概览</a></li>
+          <li><a href="/#deep">深度解析</a></li>
+          <li><a href="/#guide">体验指南</a></li>
+          <li><a href="/#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>社区与榜单</h4>
+        <ul>
+          <li><a href="/#reviews">玩家评论</a></li>
+          <li><a href="/#news">相关资讯</a></li>
+          <li><a href="/#rank">热度榜</a></li>
+          <li><a href="/#related">相关推荐</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 可以xx妹子的模拟游戏 · 内容示例站点</span>
+      <span>数据说明：条目评分、热度与更新时间为示例数据，仅用于页面展示</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('searchForm');
+  var input=document.getElementById('q');
+  var grid=document.getElementById('pickGrid');
+  var noResult=document.getElementById('noResult');
+  if(!form||!input||!grid) return;
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  function run(){
+    var kw=input.value.trim().toLowerCase();
+    if(!kw){
+      cards.forEach(function(c){c.hidden=false;});
+      noResult.hidden=true;
+      return;
+    }
+    var hit=0;
+    cards.forEach(function(c){
+      var text=(c.getAttribute('data-k')||'')+' '+(c.textContent||'');
+      var ok=text.toLowerCase().indexOf(kw)>-1;
+      c.hidden=!ok;
+      if(ok) hit++;
+    });
+    noResult.hidden=hit>0;
+  }
+
+  form.addEventListener('submit',function(e){e.preventDefault();run();});
+  input.addEventListener('input',run);
+  document.getElementById('searchBtn').addEventListener('click',run);
+})();
+</script>
+
+</body>
+                                                               </html>
